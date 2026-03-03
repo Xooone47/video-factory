@@ -1,0 +1,5 @@
+whisper-timestamped==1.16.1
+pydub==0.25.1
+srt==3.5.3
+requests==2.32.3
+click==8.1.7
