@@ -35,7 +35,6 @@ def generate_edl(segments: List, video_info: List, output_path: Path, fps: float
     for i, seg in enumerate(segments, 1):
         duration = seg.end - seg.start
         
-        # 找到片段所属的视频文件
         video_file = None
         for video in video_info:
             if seg.start >= video["offset"] and seg.start < video["offset"] + video["duration"]:
@@ -45,7 +44,6 @@ def generate_edl(segments: List, video_info: List, output_path: Path, fps: float
         video_filename = video_file["filename"] if video_file else "Unknown"
         reel_id = video_filename[:8].upper() if isinstance(video_filename, str) else "UNKNOWN"
         
-        # 计算相对于视频文件的时间
         source_in = seg.start - video_file["offset"] if video_file else seg.start
         source_out = seg.end - video_file["offset"] if video_file else seg.end
         
@@ -68,7 +66,6 @@ def generate_edl(segments: List, video_info: List, output_path: Path, fps: float
         f.write("\n")
         
         for i, event in enumerate(events):
-            # 找到片段所属的视频文件
             video_file = None
             seg = segments[i]
             for video in video_info:

@@ -13,12 +13,12 @@ from typing import List, Tuple
 from dataclasses import dataclass, asdict
 from datetime import datetime
 
-from app.audio import extract_audio, get_video_duration
-from app.transcriber import SpeechRecognizer, TranscriptSegment
-from app.segmenter import parse_segments, VideoSegment, merge_adjacent_segments
-from app.edl_generator import generate_edl
-from app.srt_generator import generate_srt
-from app.srt_recalculator import generate_recalculated_srt
+from app.rough_cut_video.audio import extract_audio, get_video_duration
+from app.rough_cut_video.transcriber import SpeechRecognizer, TranscriptSegment
+from app.rough_cut_video.segmenter import parse_segments, VideoSegment, merge_adjacent_segments
+from app.rough_cut_video.edl_generator import generate_edl
+from app.rough_cut_video.srt_generator import generate_srt
+from app.rough_cut_video.srt_recalculator import generate_recalculated_srt
 
 
 @dataclass

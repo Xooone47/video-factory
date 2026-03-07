@@ -19,7 +19,6 @@ class SpeechRecognizer:
             
             print(f"正在加载 Whisper 模型 ({model_size})，首次使用需要下载...")
             
-            # 强制使用 CPU 模式以避免兼容性问题
             actual_device = "cpu"
             if device == "cuda" and torch.cuda.is_available():
                 actual_device = "cuda"

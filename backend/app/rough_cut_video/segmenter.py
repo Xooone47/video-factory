@@ -26,21 +26,15 @@ def parse_segments(transcript_segments: List) -> Tuple[List[VideoSegment], List[
     kept_segments: List[VideoSegment] = []
     discarded_segments: List[VideoSegment] = []
     
-    # 处理每个片段
     for i, seg in enumerate(transcript_segments):
         seg_start = seg.start
         seg_end = seg.end
         seg_text = seg.text.strip()
         
-        # 检查是否包含关键词
         if KEYWORD_KEEP in seg_text:
-            # 包含"这段可以"，保留关键词之前的内容
-            # 找到关键词的位置
             keyword_index = seg_text.find(KEYWORD_KEEP)
             if keyword_index > 0:
-                # 提取关键词之前的内容
                 clean_text = seg_text[:keyword_index].strip()
-                # 移除末尾的标点符号
                 while clean_text and clean_text[-1] in [',', '.', '，', '。']:
                     clean_text = clean_text[:-1].strip()
                 if clean_text:
@@ -49,14 +43,12 @@ def parse_segments(transcript_segments: List) -> Tuple[List[VideoSegment], List[
                         end=seg_end,
                         text=clean_text
                     ))
-            # 关键词本身删除
             discarded_segments.append(VideoSegment(
                 start=seg_start,
                 end=seg_end,
                 text=KEYWORD_KEEP
             ))
         elif KEYWORD_DISCARD in seg_text:
-            # 包含"这段不行"，删除整个片段
             clean_text = seg_text.replace(KEYWORD_DISCARD, "").strip()
             if clean_text:
                 discarded_segments.append(VideoSegment(
@@ -64,24 +56,19 @@ def parse_segments(transcript_segments: List) -> Tuple[List[VideoSegment], List[
                     end=seg_end,
                     text=clean_text
                 ))
-            # 关键词本身删除
             discarded_segments.append(VideoSegment(
                 start=seg_start,
                 end=seg_end,
                 text=KEYWORD_DISCARD
             ))
         else:
-            # 非关键词片段，检查是否应该保留
-            # 检查后面是否有"这段不行"关键词
             should_keep = True
             for j in range(i+1, len(transcript_segments)):
                 next_seg = transcript_segments[j]
                 if KEYWORD_DISCARD in next_seg.text:
-                    # 后面有"这段不行"，不保留
                     should_keep = False
                     break
                 elif KEYWORD_KEEP in next_seg.text:
-                    # 后面有"这段可以"，保留
                     should_keep = True
                     break
             
